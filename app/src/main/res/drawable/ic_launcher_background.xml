@@ -4,7 +4,16 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Bold ink background base -->
+    <path
+        android:fillColor="#1A1D21"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Subtle retro-modern inner rounded square offset shadow -->
+    <path
+        android:fillColor="#3A3FD6"
+        android:pathData="M24,22h62c4.4,0 8,3.6 8,8v52c0,4.4 -3.6,8 -8,8h-62c-4.4,0 -8,-3.6 -8,-8v-52c0,-4.4 3.6,-8 8,-8z" />
+    <!-- Electric indigo main tile -->
     <path
         android:fillColor="#5B5FEF"
-        android:pathData="M0,0h108v108h-108z" />
+        android:pathData="M20,18h62c4.4,0 8,3.6 8,8v52c0,4.4 -3.6,8 -8,8h-62c-4.4,0 -8,-3.6 -8,-8v-52c0,-4.4 3.6,-8 8,-8z" />
 </vector>

@@ -31,6 +31,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.EmojiEvents
@@ -76,6 +77,7 @@ fun MainScreen(
     onToggleSound: () -> Unit,
     onToggleHaptics: () -> Unit,
     onNewGame: () -> Unit,
+    onOpenMenu: () -> Unit,
     onDismissWin: () -> Unit,
     onReopenWin: () -> Unit,
     shareText: () -> String
@@ -103,13 +105,20 @@ fun MainScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(start = 6.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            IconButton(onClick = onOpenMenu) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = "Back to Menu",
+                    tint = colors.ink
+                )
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "PassForge",
-                    style = MaterialTheme.typography.headlineLarge,
+                    text = "TryAgain",
+                    style = MaterialTheme.typography.headlineMedium,
                     color = colors.ink
                 )
                 Text(
@@ -457,7 +466,7 @@ private fun HudPill(
 
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    clipboard.setPrimaryClip(ClipData.newPlainText("PassForge Password", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText("TryAgain Password", text))
     Toast.makeText(context, "Password copied!", Toast.LENGTH_SHORT).show()
 }
 
@@ -466,5 +475,5 @@ private fun shareResult(context: Context, text: String) {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, text)
     }
-    context.startActivity(Intent.createChooser(intent, "Share PassForge Result"))
+    context.startActivity(Intent.createChooser(intent, "Share TryAgain Result"))
 }

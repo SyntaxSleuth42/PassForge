@@ -62,6 +62,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             unlockedCount = saved?.unlockedCount ?: 1,
             elapsedSeconds = saved?.elapsedSeconds ?: 0,
             hintsRevealed = saved?.hintsRevealed ?: emptySet(),
+            showMenu = true,
+            hasSavedProgress = saved != null && (saved.password.isNotEmpty() || saved.unlockedCount > 1),
             stats = stats,
             settings = settings
         )
@@ -73,7 +75,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             while (isActive) {
                 delay(1000L)
                 val s = _uiState.value
-                if (!s.isWon && s.password.isNotEmpty()) {
+                if (!s.showMenu && !s.isWon && s.password.isNotEmpty()) {
                     _uiState.update { it.copy(elapsedSeconds = it.elapsedSeconds + 1) }
                     if ((s.elapsedSeconds + 1) % 5 == 0) {
                         persistCurrentSession()
@@ -81,6 +83,29 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
         }
+    }
+
+    fun resumeGame() {
+        sound.playTap()
+        _uiState.update { it.copy(showMenu = false, showStatsSheet = false, showHowToPlay = false) }
+    }
+
+    fun openMenu() {
+        sound.playTap()
+        persistCurrentSession()
+        _uiState.update {
+            it.copy(
+                showMenu = true,
+                showStatsSheet = false,
+                showWinDialog = false,
+                hasSavedProgress = it.password.isNotEmpty() || it.unlockedCount > 1
+            )
+        }
+    }
+
+    fun setShowHowToPlay(show: Boolean) {
+        sound.playTap()
+        _uiState.update { it.copy(showHowToPlay = show) }
     }
 
     fun onPasswordChange(newPassword: String) {
@@ -186,6 +211,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 showWinDialog = false,
                 showCompletedRules = false,
                 showStatsSheet = false,
+                showMenu = false,
+                showHowToPlay = false,
+                hasSavedProgress = false,
                 newlyUnlockedRule = null,
                 digitSum = 0
             )
@@ -200,13 +228,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val secs = s.elapsedSeconds % 60
         val timeFormatted = String.format("%d:%02d", mins, secs)
         return buildString {
-            appendLine("🔐 PassForge Victory!")
+            appendLine("🔐 TryAgain Victory!")
             appendLine("✅ ${s.passedCount} / ${s.totalRules} rules cleared")
             appendLine("⏱️ Time: $timeFormatted")
             appendLine("📏 Length: ${s.password.length} chars")
             appendLine("💡 Hints used: ${s.hintsRevealed.size}")
             appendLine()
-            append("Think you can survive all 32 rules? #PassForge")
+            append("Think you can survive all 32 rules? #TryAgain")
         }
     }
 

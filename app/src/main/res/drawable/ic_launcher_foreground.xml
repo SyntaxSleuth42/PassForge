@@ -4,23 +4,31 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Padlock shackle -->
+    <!-- Minimalist retry arrow arc (symbolizes "TryAgain") -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M39,49V37C39,28.7 45.7,22 54,22C62.3,22 69,28.7 69,37V49"
-        android:strokeWidth="7"
+        android:pathData="M73,41 A23,23 0 1,0 76,56"
+        android:strokeWidth="6.5"
         android:strokeColor="#FBF8F1"
-        android:strokeLineCap="round" />
-    <!-- Padlock body -->
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Crisp arrowhead pointing clockwise at top-right -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M65,42 L74.5,43 L74,33.5"
+        android:strokeWidth="6.5"
+        android:strokeColor="#FBF8F1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Minimalist keyhole center -->
     <path
         android:fillColor="#FBF8F1"
-        android:pathData="M32,48h44c4.4,0 8,3.6 8,8v22c0,4.4 -3.6,8 -8,8h-44c-4.4,0 -8,-3.6 -8,-8v-22c0,-4.4 3.6,-8 8,-8z" />
-    <!-- Keyhole circle -->
+        android:pathData="M54,44a7.5,7.5 0 1,0 0,15a7.5,7.5 0 1,0 0,-15z" />
     <path
-        android:fillColor="#5B5FEF"
-        android:pathData="M54,59a6,6 0 1,0 0,12a6,6 0 1,0 0,-12z" />
-    <!-- Keyhole slot -->
+        android:fillColor="#FBF8F1"
+        android:pathData="M50.5,56h7l1.5,11h-10z" />
+    <!-- Small mint-green pass dot accent -->
     <path
-        android:fillColor="#5B5FEF"
-        android:pathData="M51,67h6v10h-6z" />
+        android:fillColor="#34D399"
+        android:pathData="M77,29a4.5,4.5 0 1,0 0,9a4.5,4.5 0 1,0 0,-9z" />
 </vector>

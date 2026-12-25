@@ -1,6 +1,6 @@
-# PassForge 🔐
+# TryAgain 🔐
 
-A playful, retro-modern **Password Game** puzzle app built natively for Android using **Kotlin + Jetpack Compose + Material 3**.
+A minimalist, retro-modern **Password Game** puzzle app built natively for Android using **Kotlin + Jetpack Compose + Material 3**.
 
 Craft a password that survives **32 escalating, interlocking rules** — including Roman numeral math, a custom Canvas CAPTCHA, a mate-in-1 chess board, a Mini-Wordle clue grid, a hex color swatch, a Caesar cipher, periodic table atomic sums, and raising Paul the hatchling (`🥚` → `🐣`).
 
