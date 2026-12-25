@@ -69,9 +69,10 @@ class PasswordRulesTest {
         val rules = PasswordRules.buildRules(challenge)
         assertEquals(32, rules.size)
 
+        val safeMonth = if (challenge.forbiddenLetter == 'j') "may" else "june"
         // Assemble a valid base containing every required component except exact digit sum & length.
         val baseCore = buildString {
-            append("june-")
+            append("$safeMonth-")
             append("V-VII-")
             append(challenge.sponsorOptions.first()).append("-")
             append(challenge.dayOfWeek.lowercase()).append("-")
@@ -96,29 +97,36 @@ class PasswordRulesTest {
 
         // Solve exact length + digit sum = 30 iteratively by appending length and padding digits.
         var winningPassword: String? = null
+        var lastFailures = ""
         for (extraZeros in 0..3) {
             for (padLen in 1..6) {
-                val zeros = "0".repeat(extraZeros)
-                val guessedLen = baseCore.length + 1 + 2 + zeros.length + padLen + 1 // '-' + len + zeros + pad + '!'
-                val trialPrefix = "$baseCore-$guessedLen$zeros"
-                val remainingSum = PasswordRules.TARGET_DIGIT_SUM - PasswordRules.digitSum(trialPrefix)
-                if (remainingSum < 0) continue
+                for (lenDigits in 2..3) {
+                    val zeros = "0".repeat(extraZeros)
+                    val guessedLen = baseCore.length + 1 + lenDigits + zeros.length + padLen + 1 // '-' + len + zeros + pad + '!'
+                    if (guessedLen.toString().length != lenDigits) continue
+                    val trialPrefix = "$baseCore-$guessedLen$zeros"
+                    val remainingSum = PasswordRules.TARGET_DIGIT_SUM - PasswordRules.digitSum(trialPrefix)
+                    if (remainingSum < 0) continue
 
-                val padDigits = buildDigitsSummingTo(remainingSum, padLen) ?: continue
-                val candidate = "$trialPrefix$padDigits!"
-                if (candidate.length == guessedLen) {
-                    val failed = rules.filter { !it.evaluate(candidate).passed }
-                    if (failed.isEmpty()) {
-                        winningPassword = candidate
-                        break
+                    val padDigits = buildDigitsSummingTo(remainingSum, padLen) ?: continue
+                    val candidate = "$trialPrefix$padDigits!"
+                    if (candidate.length == guessedLen) {
+                        val failed = rules.filter { !it.evaluate(candidate).passed }
+                        if (failed.isEmpty()) {
+                            winningPassword = candidate
+                            break
+                        } else {
+                            lastFailures = failed.joinToString("; ") { "R${it.number}:${it.evaluate(candidate).detail}" }
+                        }
                     }
                 }
+                if (winningPassword != null) break
             }
             if (winningPassword != null) break
         }
 
         assertTrue(
-            "Expected a valid password that passes all 32 rules for seed=${challenge.seed}",
+            "Expected a valid password that passes all 32 rules for seed=${challenge.seed}. Last failures: $lastFailures",
             winningPassword != null
         )
     }

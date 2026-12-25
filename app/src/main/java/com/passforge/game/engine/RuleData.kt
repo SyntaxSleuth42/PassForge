@@ -163,8 +163,8 @@ object RuleData {
         "code", "luck", "nova", "hero", "mint", "echo", "star", "frog", "gold"
     )
 
-    // Excludes I, V, X, L, C, D, M (Roman numerals) and O (ambiguous with 0).
-    private const val CAPTCHA_LETTERS = "ABEFGHJKNPQRSTUWYZ"
+    // Excludes Roman numerals (I,V,X,L,C,D,M), 1-letter safe elements (H,B,N,O,F,P,S,K), and ambiguous O.
+    private const val CAPTCHA_LETTERS = "AEGJQRTUWYZ"
 
     fun currentDayOfWeek(): String {
         val sdf = SimpleDateFormat("EEEE", Locale.ENGLISH)
