@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Padlock shackle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39,49V37C39,28.7 45.7,22 54,22C62.3,22 69,28.7 69,37V49"
+        android:strokeWidth="7"
+        android:strokeColor="#FBF8F1"
+        android:strokeLineCap="round" />
+    <!-- Padlock body -->
+    <path
+        android:fillColor="#FBF8F1"
+        android:pathData="M32,48h44c4.4,0 8,3.6 8,8v22c0,4.4 -3.6,8 -8,8h-44c-4.4,0 -8,-3.6 -8,-8v-22c0,-4.4 3.6,-8 8,-8z" />
+    <!-- Keyhole circle -->
+    <path
+        android:fillColor="#5B5FEF"
+        android:pathData="M54,59a6,6 0 1,0 0,12a6,6 0 1,0 0,-12z" />
+    <!-- Keyhole slot -->
+    <path
+        android:fillColor="#5B5FEF"
+        android:pathData="M51,67h6v10h-6z" />
+</vector>
