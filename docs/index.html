@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TryAgain — 32 Rules. One Password.</title>
+  <meta name="description" content="A minimalist, retro-modern password puzzle game with 32 escalating rules and interactive mini-puzzles." />
+  <meta name="theme-color" content="#5B5FEF" />
+  <link rel="icon" type="image/svg+xml" href="tryagain-logo.svg" />
+  <link rel="apple-touch-icon" href="tryagain-logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- MENU SCREEN -->
+    <section id="menu-screen" class="screen menu-screen">
+      <div class="menu-inner">
+        <div class="logo-wrap" aria-hidden="true">
+          <div class="logo-shadow"></div>
+          <img src="tryagain-logo.svg" alt="TryAgain logo" class="logo-img" />
+        </div>
+
+        <h1 class="menu-title">TryAgain</h1>
+        <p class="menu-tagline">32 escalating rules. One password.</p>
+
+        <div class="menu-actions">
+          <button id="btn-resume" class="menu-btn primary hidden" type="button">
+            <span class="menu-btn-icon">▶</span>
+            <span class="menu-btn-text">
+              <strong>Resume</strong>
+              <small id="resume-subtitle">Rule 1/32 · 0:00</small>
+            </span>
+          </button>
+
+          <button id="btn-new-game" class="menu-btn primary" type="button">
+            <span class="menu-btn-icon" id="new-game-icon">▶</span>
+            <span class="menu-btn-text">
+              <strong>New Game</strong>
+              <small id="new-game-subtitle">Begin Rule 1</small>
+            </span>
+          </button>
+
+          <div class="menu-secondary-row">
+            <button id="btn-menu-stats" class="menu-tile" type="button">
+              <span class="tile-icon">📊</span>
+              <span>Stats &amp; Settings</span>
+            </button>
+            <button id="btn-how-to-play" class="menu-tile" type="button">
+              <span class="tile-icon">❓</span>
+              <span>How to Play</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="menu-footer-pill" class="footer-pill hidden"></div>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen game-screen hidden">
+      <header class="topbar">
+        <button id="btn-back-menu" class="icon-btn" type="button" title="Back to Menu" aria-label="Back to Menu">←</button>
+        <div class="topbar-title-wrap">
+          <h2 class="topbar-title">TryAgain</h2>
+          <p class="topbar-sub">Craft the impossible password</p>
+        </div>
+        <div id="timer-badge" class="timer-badge">0:00</div>
+        <button id="btn-win-trophy" class="icon-btn hidden" type="button" title="Victory Card" aria-label="Victory Card">🏆</button>
+        <button id="btn-game-stats" class="icon-btn" type="button" title="Stats & Settings" aria-label="Stats & Settings">⚙</button>
+      </header>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">0 / 32 rules passed</span>
+          <span id="progress-pct" class="accent-text">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="input-card" id="input-card">
+        <div class="input-row">
+          <textarea
+            id="password-input"
+            class="password-input"
+            rows="2"
+            placeholder="Type your password here..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="input-actions">
+            <button id="btn-copy-pw" class="small-icon-btn hidden" type="button" title="Copy password">⧉</button>
+            <button id="btn-clear-pw" class="small-icon-btn hidden" type="button" title="Clear">✕</button>
+          </div>
+        </div>
+        <div class="hud-pills" id="hud-pills">
+          <span class="hud-pill" id="pill-len">LEN 0</span>
+          <span class="hud-pill hidden" id="pill-sum">SUM 0/30</span>
+          <span class="hud-pill hidden" id="pill-roman">ROMAN: V-VII</span>
+          <span class="hud-pill" id="pill-hints">HINTS 0</span>
+        </div>
+      </div>
+
+      <main id="rules-feed" class="rules-feed">
+        <div id="won-banner" class="won-banner hidden" role="button" tabindex="0">
+          <strong>🎉 All 32 rules cleared!</strong>
+          <span>Tap here to view or share your victory card</span>
+        </div>
+
+        <div id="failing-list" class="rules-list"></div>
+
+        <button id="btn-toggle-passed" class="passed-toggle hidden" type="button">
+          <span id="passed-toggle-label">Passed Rules (0)</span>
+          <span id="passed-toggle-arrow">▾</span>
+        </button>
+
+        <div id="passed-list" class="rules-list hidden"></div>
+      </main>
+    </section>
+
+    <!-- HOW TO PLAY MODAL -->
+    <div id="modal-how" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="modal-card">
+        <h3 id="how-title" class="modal-title">How to Play</h3>
+        <ol class="how-list">
+          <li><span>1</span><p>Rules unlock one by one — every rule you already passed must stay passing.</p></li>
+          <li><span>2</span><p>Broken rules rise to the top so you can fix them fast.</p></li>
+          <li><span>3</span><p>Use lowercase for words (months, days, capitals) so they never clash with uppercase Roman numerals.</p></li>
+          <li><span>4</span><p>Stuck? Tap <strong>Hint</strong> on any rule card for a nudge.</p></li>
+          <li><span>5</span><p>Your progress auto-saves in your browser. Come back anytime and hit <strong>Resume</strong>.</p></li>
+        </ol>
+        <div class="modal-footer-right">
+          <button id="btn-close-how" class="text-btn accent" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS & SETTINGS MODAL -->
+    <div id="modal-stats" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+      <div class="modal-card">
+        <div class="modal-header-row">
+          <h3 id="stats-title" class="modal-title">Stats &amp; Settings</h3>
+          <button id="btn-close-stats" class="small-icon-btn" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <div class="stat-grid-3">
+          <div class="mini-stat"><small>WINS</small><strong id="stat-wins">0</strong></div>
+          <div class="mini-stat"><small>BEST RULE</small><strong id="stat-best-rule">1/32</strong></div>
+          <div class="mini-stat"><small>BEST TIME</small><strong id="stat-best-time">—</strong></div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="setting-block">
+          <span class="setting-label">Appearance</span>
+          <div class="theme-segment" id="theme-segment">
+            <button data-theme="system" type="button">System</button>
+            <button data-theme="light" type="button">Light</button>
+            <button data-theme="dark" type="button">Dark</button>
+          </div>
+        </div>
+
+        <label class="switch-row">
+          <span>
+            <strong>Sound Effects</strong>
+            <small>Retro chimes on pass, unlock &amp; victory</small>
+          </span>
+          <input id="toggle-sound" type="checkbox" checked />
+        </label>
+
+        <button id="btn-reset-game" class="danger-btn" type="button">Start New Puzzle (Reset Progress)</button>
+      </div>
+    </div>
+
+    <!-- WIN MODAL -->
+    <div id="modal-win" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="modal-card win-card">
+        <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+        <div class="win-content">
+          <div class="win-emoji">🎉</div>
+          <h3 id="win-title" class="modal-title center">Password Forged!</h3>
+          <p class="win-sub">You conquered every single rule. Paul is proud.</p>
+
+          <div class="win-stats">
+            <div class="mini-stat"><small>TIME</small><strong id="win-time">0:00</strong></div>
+            <div class="mini-stat"><small>RULES</small><strong id="win-rules">32</strong></div>
+            <div class="mini-stat"><small>LENGTH</small><strong id="win-length">0</strong></div>
+            <div class="mini-stat"><small>HINTS</small><strong id="win-hints">0</strong></div>
+          </div>
+
+          <button id="btn-share-win" class="primary-solid-btn" type="button">Share Result</button>
+          <div class="win-btn-row">
+            <button id="btn-copy-win" class="outline-btn" type="button">Copy</button>
+            <button id="btn-new-win" class="outline-btn" type="button">New Game</button>
+          </div>
+          <button id="btn-close-win" class="text-btn muted" type="button">Back to Password</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
